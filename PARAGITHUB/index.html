@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Burgos Vibra 2026 | Web Oficial</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] },
+                    colors: {
+                        fest: {
+                            purple: '#8A2BE2',
+                            pink: '#FF007F',
+                            blue: '#00D4FF',
+                            dark: '#1A0033',
+                            light: '#FDFBFF',
+                            success: '#22C55E'
+                        }
+                    },
+                    animation: {
+                        'vibe': 'vibe 2s infinite ease-in-out',
+                    },
+                    keyframes: {
+                        vibe: {
+                            '0%, 100%': { transform: 'scale(1)' },
+                            '50%': { transform: 'scale(1.05)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { background-color: #FDFBFF; color: #1A0033; overflow-x: hidden; }
+        
+        /* Menú Hamburguesa Logic */
+        #mobile-menu { transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        #mobile-menu.active { transform: translateX(0); }
+        #menu-overlay { display: none; background: rgba(0,0,0,0.6); backdrop-filter: blur(5px); }
+        #menu-overlay.active { display: block; }
+
+        /* Mapa Interactivo */
+        .map-element { transition: all 0.2s ease; cursor: pointer; }
+        .map-element:hover { filter: brightness(1.2); transform: scale(1.02); }
+        
+        /* Animaciones de Pestañas */
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeInUp 0.4s ease; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .btn-vibe { background: linear-gradient(90deg, #8A2BE2, #FF007F); transition: transform 0.2s; }
+        .btn-vibe:hover { transform: scale(1.03); }
+        
+        .card-shadow { box-shadow: 0 10px 40px rgba(138, 43, 226, 0.08); border-radius: 2rem; border: 2px solid white; }
+        
+        /* Scrollbar personalizada para el chat */
+        #chat-box::-webkit-scrollbar { width: 4px; }
+        #chat-box::-webkit-scrollbar-thumb { background: #8A2BE2; border-radius: 10px; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- NAVEGACIÓN -->
+    <header class="fixed w-full top-0 z-50 bg-white/90 backdrop-blur-md py-4 px-6 border-b border-fest-purple/10">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" class="text-2xl font-black italic tracking-tighter text-fest-purple">BURGOS VIBRA</a>
+            
+            <button class="p-2 bg-fest-purple/10 rounded-xl" onclick="toggleMenu(true)">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-fest-purple" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- MENU HAMBURGUESA OVERLAY -->
+    <div id="menu-overlay" class="fixed inset-0 z-[60]" onclick="toggleMenu(false)"></div>
+    <div id="mobile-menu" class="fixed top-0 right-0 h-full w-[85%] max-w-sm bg-white z-[70] shadow-2xl p-8 flex flex-col overflow-y-auto">
+        <div class="flex justify-between items-center mb-10">
+            <span class="font-black italic text-xl uppercase">Menú</span>
+            <button onclick="toggleMenu(false)" class="text-4xl text-fest-purple leading-none">&times;</button>
+        </div>
+		
+        <nav class="flex flex-col space-y-5 font-black text-xl uppercase italic">
+            <a href="#cartel" onclick="toggleMenu(false)">🎸 Cartel y Horarios</a>
+            <a href="#mapa" onclick="toggleMenu(false)">🗺️ Mapa Interactivo</a>
+            <a href="#tickets" onclick="toggleMenu(false)">🎟️ Entradas</a>
+            <a href="#gastronomia" onclick="toggleMenu(false)">🌮 Comida y Bebida</a>
+            <a href="#pulsera" onclick="toggleMenu(false)">⌚ Pulsera Cashless</a>
+            <a href="#spots" onclick="toggleMenu(false)">📸 Instagram Spots</a>
+            <a href="#sostenible" onclick="toggleMenu(false)">🌱 Sostenibilidad</a>
+            <a href="#merchandising" onclick="toggleMenu(false)">👕 Tienda Oficial</a>
+            <a href="#comunidad" onclick="toggleMenu(false)">💬 Comunidad Chat</a>
+            <a href="#playlist" onclick="toggleMenu(false)">🎵 Playlist</a>
+            <a href="#faq" onclick="toggleMenu(false)">❓ Ayuda / FAQ</a>
+        </nav>
+        <div class="mt-auto pt-10 border-t border-gray-100 italic opacity-40 text-xs">Burgos Vibra 2026 - Oficial</div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="pt-16">
+        
+        <!-- HERO SECTION -->
+        <section class="relative h-[85vh] flex items-center justify-center text-center overflow-hidden bg-fest-dark px-6">
+            <div class="absolute inset-0 opacity-40 bg-[url('https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1920')] bg-cover bg-center"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-fest-dark via-transparent to-fest-dark/80"></div>
+            
+            <div class="relative z-10 max-w-4xl">
+                <p class="text-fest-blue font-bold tracking-[0.3em] uppercase text-xs mb-4">La ciudad tiembla de emoción</p>
+                <h1 class="text-6xl md:text-9xl font-black italic text-white tracking-tighter leading-none mb-6 animate-vibe">
+                    BURGOS <br> VIBRA <span class="text-fest-pink">2026</span>
+                </h1>
+                <div class="flex flex-col md:flex-row items-center justify-center gap-4 mt-8">
+                    <p class="text-white/80 font-bold uppercase tracking-widest text-sm bg-white/10 px-6 py-2 rounded-full backdrop-blur-sm">10 - 11 DE JULIO</p>
+                    <a href="#tickets" class="btn-vibe text-white px-10 py-5 rounded-full font-black uppercase text-sm tracking-widest shadow-xl shadow-fest-purple/20">Comprar Entradas</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- COUNTDOWN -->
+        <section class="bg-white py-12 px-6">
+            <div class="max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-10">
+                <div class="text-center md:text-left">
+                    <h2 class="font-black italic text-3xl uppercase">La cuenta <br><span class="text-fest-purple">atrás</span></h2>
+                </div>
+                <div id="countdown" class="flex gap-6 md:gap-10 font-black text-4xl md:text-6xl text-fest-dark italic">
+                    <div class="text-center"><span id="days">00</span><p class="text-[10px] uppercase opacity-40 font-sans tracking-widest mt-2">Días</p></div>
+                    <div class="text-center"><span id="hours">00</span><p class="text-[10px] uppercase opacity-40 font-sans tracking-widest mt-2">Horas</p></div>
+                    <div class="text-center"><span id="minutes">00</span><p class="text-[10px] uppercase opacity-40 font-sans tracking-widest mt-2">Minutos</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CARTEL Y HORARIOS -->
+        <section id="cartel" class="py-20 px-6 scroll-mt-24">
+            <div class="max-w-7xl mx-auto text-center">
+                <h2 class="text-5xl md:text-7xl font-black uppercase mb-12 italic tracking-tighter">EL <span class="text-fest-purple">CARTEL</span></h2>
+                
+                <div class="flex justify-center mb-12 gap-2">
+                    <button class="tab-btn active px-8 py-4 rounded-full font-black text-xs uppercase border-2 border-fest-purple bg-fest-purple text-white transition" data-day="v10">Viernes 10 Jul</button>
+                    <button class="tab-btn px-8 py-4 rounded-full font-black text-xs uppercase border-2 border-gray-100 text-gray-400 hover:border-fest-purple/30" data-day="s11">Sábado 11 Jul</button>
+                </div>
+
+                <!-- VIERNES -->
+                <div id="v10" class="tab-content active">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Artista Card -->
+                        <div class="card-shadow overflow-hidden group">
+                            <div class="relative overflow-hidden h-64 bg-gray-200">
+                                 <img src="vetusta.png" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="vetusta">
+                                <span class="absolute top-6 left-6 bg-fest-purple text-white px-4 py-2 text-[10px] font-black rounded-xl italic">20:00 - ESCENARIO A</span>
+                            </div>
+                            <div class="p-8 text-left">
+                                <h3 class="font-black text-3xl uppercase italic leading-tight">Vetusta Morla</h3>
+                                <p class="text-gray-400 text-xs mt-2 uppercase font-bold tracking-widest">Indie Rock</p>
+                            </div>
+                        </div>
+                        <div class="card-shadow overflow-hidden group">
+                            <div class="relative overflow-hidden h-64 bg-gray-200">
+                               <img src="carolina-durante.png" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="carolina-durante">
+                                <span class="absolute top-6 left-6 bg-fest-purple text-white px-4 py-2 text-[10px] font-black rounded-xl italic">22:00 - ESCENARIO A</span>
+                            </div>
+                            <div class="p-8 text-left">
+                                <h3 class="font-black text-3xl uppercase italic text-fest-pink leading-tight">Carolina Durante</h3>
+                                <p class="text-gray-400 text-xs mt-2 uppercase font-bold tracking-widest">Punk Pop</p>
+                            </div>
+                        </div>
+                        <div class="card-shadow overflow-hidden group border-fest-pink/30">
+                            <div class="relative overflow-hidden h-64 bg-gray-200">
+                               <img src="lamoda.png" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="lamoda">
+                                <span class="absolute top-6 left-6 bg-fest-pink text-white px-4 py-2 text-[10px] font-black rounded-xl italic">00:00 - ESCENARIO A</span>
+                            </div>
+                            <div class="p-8 text-left">
+                                <h3 class="font-black text-3xl uppercase italic leading-tight">La M.O.D.A.</h3>
+                                <p class="text-gray-400 text-xs mt-2 uppercase font-bold tracking-widest">Folk Rock</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SÁBADO -->
+                <div id="s11" class="tab-content">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="card-shadow overflow-hidden group">
+                            <div class="relative h-64 bg-gray-200">
+                               <img src="saiko.png" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="saiko">
+                                <span class="absolute top-6 left-6 bg-fest-purple text-white px-4 py-2 text-[10px] font-black rounded-xl">20:00 - ESCENARIO A</span>
+                            </div>
+                            <div class="p-8 text-left"><h3 class="font-black text-3xl uppercase italic">Saiko</h3></div>
+                        </div>
+                        <div class="card-shadow overflow-hidden group">
+                            <div class="relative h-64 bg-gray-200">
+                               <img src="barryb.png" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="barryb">
+                                <span class="absolute top-6 left-6 bg-fest-purple text-white px-4 py-2 text-[10px] font-black rounded-xl">22:00 - ESCENARIO B</span>
+                            </div>
+                            <div class="p-8 text-left"><h3 class="font-black text-3xl uppercase italic">Barry B</h3></div>
+                        </div>
+                        <div class="card-shadow overflow-hidden group border-fest-blue/30">
+                            <div class="relative h-64 bg-gray-200">
+                                <img src="quevedo.png" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="quevedo">
+                                <span class="absolute top-6 left-6 bg-fest-blue text-white px-4 py-2 text-[10px] font-black rounded-xl">00:00 - ESCENARIO A</span>
+                            </div>
+                            <div class="p-8 text-left"><h3 class="font-black text-3xl uppercase italic">Quevedo</h3></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MAPA INTERACTIVO -->
+        <section id="mapa" class="py-20 px-6 bg-fest-light scroll-mt-24">
+            <div class="max-w-7xl mx-auto text-center">
+                <h2 class="text-4xl md:text-5xl font-black uppercase mb-4 italic">MAPA <span class="text-fest-blue">INTERACTIVO</span></h2>
+                <p class="text-gray-400 font-bold text-xs uppercase tracking-widest mb-12 italic">Haz clic en los puntos para obtener información</p>
+                
+                <div class="relative bg-white p-4 md:p-8 rounded-[3rem] shadow-2xl border-4 border-white inline-block w-full max-w-5xl overflow-hidden">
+                    <!-- SVG Representativo del mapa -->
+                    <svg viewBox="0 0 1000 800" class="w-full h-auto rounded-3xl bg-blue-50/50">
+                        <path d="M50,100 Q50,50 100,50 L900,50 Q950,50 950,100 L950,700 Q950,750 900,750 L100,750 Q50,750 50,700 Z" fill="#EEF2FF" stroke="#D1D5DB" stroke-width="2"/>
+                        
+                        <!-- Entrada -->
+                        <rect x="450" y="730" width="100" height="40" fill="#22C55E" rx="10" class="map-element" onclick="showTooltip('Entrada Principal', 'Acceso al recinto, validación de pulseras y taquillas.')"/>
+                        
+                        <!-- Escenarios -->
+                        <rect x="80" y="80" width="400" height="250" fill="#8A2BE2" rx="20" class="map-element" onclick="showTooltip('Stage Principal', 'Donde ocurre la magia. Vetusta Morla y Quevedo actuarán aquí.')"/>
+                        <rect x="600" y="80" width="320" height="200" fill="#FF007F" rx="20" class="map-element" onclick="showTooltip('Stage Indie', 'Bandas emergentes y sesiones DJ locales.')"/>
+                        
+                        <!-- Comida -->
+                        <path d="M80,450 L450,450 L450,550 L80,550 Z" fill="#F97316" class="map-element" onclick="showTooltip('Zona Gastro', 'Tacos, Pizza, Burgers y opciones vegetarianas.')"/>
+                        
+                        <!-- Baños -->
+                        <rect x="850" y="400" width="80" height="80" fill="#3B82F6" rx="20" class="map-element" onclick="showTooltip('Baños', 'Zona de servicios, mantenidos y accesibles.')"/>
+                        
+                        <!-- Pulseras -->
+                        <circle cx="500" cy="500" r="50" fill="#00D4FF" class="map-element" onclick="showTooltip('Cashless Point', 'Recarga tu pulsera con efectivo o tarjeta aquí.')"/>
+                        
+                        <!-- Textos descriptivos -->
+                        <text x="280" y="210" fill="white" font-weight="900" text-anchor="middle" font-size="28" pointer-events="none">STAGE A</text>
+                        <text x="760" y="190" fill="white" font-weight="900" text-anchor="middle" font-size="24" pointer-events="none">STAGE B</text>
+                    </svg>
+
+                    <!-- Tooltip del Mapa -->
+                    <div id="map-info" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-fest-dark text-white p-8 rounded-[2.5rem] shadow-2xl scale-0 transition-transform z-10 w-[85%] max-w-sm border border-white/20 backdrop-blur-md">
+                        <h4 id="info-title" class="font-black uppercase text-2xl text-fest-blue mb-3 italic tracking-tight">Zona</h4>
+                        <p id="info-desc" class="text-sm opacity-80 leading-relaxed font-medium">Información detallada sobre el punto seleccionado aparecerá aquí.</p>
+                        <button onclick="hideTooltip()" class="mt-6 text-[10px] font-black uppercase text-white/40 tracking-[0.3em] hover:text-white transition">Cerrar Info</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TICKETS -->
+        <section id="tickets" class="py-20 px-6 bg-fest-dark text-white scroll-mt-24">
+            <div class="max-w-7xl mx-auto">
+                <h2 class="text-4xl md:text-5xl font-black uppercase text-center mb-16 italic text-fest-blue tracking-tighter">ENTRADAS <span class="text-white">OFICIALES</span></h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Ticket General -->
+                    <div class="bg-white/5 border border-white/10 p-10 rounded-[3rem] flex flex-col hover:bg-white/10 transition">
+                        <h3 class="font-black uppercase text-xl mb-4 italic">General <br> Pass</h3>
+                        <div class="text-5xl font-black mb-8 italic">45€</div>
+                        <ul class="space-y-4 mb-10 opacity-60 text-sm">
+                            <li class="flex items-center gap-3">✓ Acceso 2 días</li>
+                            <li class="flex items-center gap-3">✓ Pulsera Cashless</li>
+                        </ul>
+                        <button class="w-full btn-vibe py-5 rounded-full font-black uppercase text-xs tracking-widest mt-auto">Comprar</button>
+                    </div>
+                    <!-- Ticket VIP -->
+                    <div class="bg-white p-10 rounded-[3rem] flex flex-col text-fest-dark md:scale-110 shadow-2xl relative">
+                        <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-fest-pink text-white px-6 py-2 rounded-full font-black text-[10px] uppercase italic tracking-[0.2em]">Más Popular</div>
+                        <h3 class="font-black uppercase text-xl mb-4 italic">VIP <br> Experience</h3>
+                        <div class="text-5xl font-black mb-8 italic">95€</div>
+                        <ul class="space-y-4 mb-10 text-sm opacity-80">
+                            <li class="flex items-center gap-3 font-bold">✓ Acceso Prioritario</li>
+                            <li class="flex items-center gap-3 font-bold">✓ Zona Chill con Vistas</li>
+                            <li class="flex items-center gap-3 font-bold">✓ Barra Privada</li>
+                        </ul>
+                        <button class="w-full btn-vibe py-5 rounded-full font-black uppercase text-xs tracking-widest mt-auto text-white shadow-lg">Comprar VIP</button>
+                    </div>
+                    <!-- Early Bird -->
+                    <div class="bg-white/5 border border-white/10 p-10 rounded-[3rem] flex flex-col hover:bg-white/10 transition opacity-50">
+                        <h3 class="font-black uppercase text-xl mb-4 italic text-fest-blue">Early <br> Bird</h3>
+                        <div class="text-5xl font-black mb-8 italic">35€</div>
+                        <p class="text-sm uppercase font-black mb-10 text-fest-pink">AGOTADO</p>
+                        <button disabled class="w-full bg-gray-800 py-5 rounded-full font-black uppercase text-xs tracking-widest mt-auto text-gray-600">Sold Out</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GASTRONOMÍA -->
+        <section id="gastronomia" class="py-20 px-6 scroll-mt-24">
+            <div class="max-w-7xl mx-auto">
+                <h2 class="text-4xl font-black uppercase text-center mb-16 italic tracking-tighter">ZONA <span class="text-fest-pink">GASTRO</span></h2>
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                    <div class="bg-white p-8 rounded-3xl text-center border border-gray-100 hover:border-fest-pink/30 transition">
+                        <span class="text-5xl block mb-4">🍕</span>
+                        <h4 class="font-black uppercase text-xs italic">Telepizza</h4>
+                    </div>
+                    <div class="bg-white p-8 rounded-3xl text-center border border-gray-100 hover:border-fest-pink/30 transition">
+                        <span class="text-5xl block mb-4">🍔</span>
+                        <h4 class="font-black uppercase text-xs italic">Burger</h4>
+                    </div>
+                    <div class="bg-white p-8 rounded-3xl text-center border border-gray-100 hover:border-fest-pink/30 transition">
+                        <span class="text-5xl block mb-4">🌮</span>
+                        <h4 class="font-black uppercase text-xs italic">Tacos</h4>
+                    </div>
+                    <div class="bg-white p-8 rounded-3xl text-center border border-gray-100 hover:border-fest-pink/30 transition">
+                        <span class="text-5xl block mb-4">🍢</span>
+                        <h4 class="font-black uppercase text-xs italic">Kebab</h4>
+                    </div>
+                    <div class="bg-white p-8 rounded-3xl text-center border border-gray-100 hover:border-fest-pink/30 transition">
+                        <span class="text-5xl block mb-4">🥗</span>
+                        <h4 class="font-black uppercase text-xs italic">Vegetariano</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PULSERA CASHLESS -->
+        <section id="pulsera" class="py-24 px-6 bg-fest-purple text-white scroll-mt-24">
+            <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-16">
+                <div class="flex-1 text-center md:text-left">
+                    <h2 class="text-4xl md:text-5xl font-black uppercase mb-8 italic leading-tight">TODO EN TU <span class="text-fest-blue">MUÑECA</span></h2>
+                    <p class="text-white/80 leading-relaxed font-medium mb-10 text-lg">En Burgos Vibra 2026 no se usa efectivo. Tu pulsera oficial es tu entrada y tu monedero. Recárgala online antes de venir y olvídate de las colas. ¡Solo vibra!</p>
+                    <ul class="space-y-4 font-black uppercase text-xs italic tracking-widest opacity-60">
+                        <li>⚡ Carga Rápida Online</li>
+                        <li>⚡ Sin contacto</li>
+                        <li>⚡ Devolución de sobrante</li>
+                    </ul>
+                </div>
+                <div class="flex-1 relative">
+                   <img src="pulseras.png" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="pulseras">
+                </div>
+            </div>
+        </section>
+
+        <!-- INSTAGRAM SPOTS -->
+        <section id="spots" class="py-20 px-6 scroll-mt-24">
+            <div class="max-w-7xl mx-auto text-center">
+                <h2 class="text-4xl font-black uppercase mb-16 italic tracking-tighter">PHOTO <span class="text-fest-pink">SPOTS</span></h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <div class="relative h-96 overflow-hidden rounded-[3rem] group">
+                        <img src="neon.png" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="neon">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-10 text-left">
+                            <h4 class="text-white font-black text-2xl italic uppercase mb-2">Mural del León</h4>
+                            <p class="text-white/60 text-sm font-medium">Un tributo a Burgos en arte neón.</p>
+                        </div>
+                    </div>
+                    <div class="relative h-96 overflow-hidden rounded-[3rem] group">
+                       <img src="espejos.png" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="espejos">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-10 text-left">
+                            <h4 class="text-white font-black text-2xl italic uppercase mb-2">Zona de Espejos</h4>
+                            <p class="text-white/60 text-sm font-medium">Reflejos infinitos para tu feed.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SOSTENIBILIDAD -->
+        <section id="sostenible" class="py-24 px-6 bg-green-50 scroll-mt-24">
+            <div class="max-w-4xl mx-auto text-center">
+                <span class="text-green-600 font-black text-[10px] uppercase tracking-[0.4em] mb-4 block">Green Vibe</span>
+                <h2 class="text-4xl md:text-5xl font-black uppercase mb-8 italic text-green-950">UN FESTIVAL <span class="text-green-600">CONSCIENTE</span></h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mt-16">
+                    <div>
+                        <span class="text-4xl block mb-6">🥤</span>
+                        <h4 class="font-black uppercase text-sm mb-2 text-green-900">Vasos Reutilizables</h4>
+                        <p class="text-green-800/50 text-xs font-medium">Cero plástico de un solo uso en todas nuestras barras.</p>
+                    </div>
+                    <div>
+                        <span class="text-4xl block mb-6">♻️</span>
+                        <h4 class="font-black uppercase text-sm mb-2 text-green-900">Reciclaje 360</h4>
+                        <p class="text-green-800/50 text-xs font-medium">Puntos de separación inteligente en todo el recinto.</p>
+                    </div>
+                    <div>
+                        <span class="text-4xl block mb-6">🌍</span>
+                        <h4 class="font-black uppercase text-sm mb-2 text-green-900">Huella de Carbono</h4>
+                        <p class="text-green-800/50 text-xs font-medium">Compensamos el CO2 con proyectos de reforestación local.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAT ASISTENTES -->
+        <section id="comunidad" class="py-20 px-6 bg-fest-light scroll-mt-24">
+            <div class="max-w-3xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-black uppercase italic">VIBRA <span class="text-fest-purple">CHAT</span></h2>
+                    <p class="text-gray-400 font-black text-[10px] uppercase tracking-[0.3em] mt-2">Conecta con la comunidad</p>
+                </div>
+                <div class="bg-white rounded-[2.5rem] shadow-xl overflow-hidden border border-fest-purple/5">
+                    <div id="chat-box" class="h-96 overflow-y-auto p-8 flex flex-col gap-4 bg-gray-50/50">
+                        <!-- Mensajes Simulados -->
+                        <div class="flex flex-col items-start max-w-[80%]">
+                            <span class="text-[9px] font-black uppercase text-fest-purple mb-1 ml-2">Asistente_Burgos</span>
+                            <p class="bg-white p-4 rounded-2xl rounded-tl-none text-sm font-medium shadow-sm border border-gray-100">¿Alguien sabe a qué hora abre el Stage B el sábado?</p>
+                        </div>
+                        <div class="flex flex-col items-end max-w-[80%] ml-auto">
+                            <span class="text-[9px] font-black uppercase text-fest-pink mb-1 mr-2">IndieLover</span>
+                            <p class="bg-fest-pink text-white p-4 rounded-2xl rounded-tr-none text-sm font-medium shadow-sm">A las 16:00! Tengo muchísimas ganas de ver a Saiko 😍</p>
+                        </div>
+                        <div class="flex flex-col items-start max-w-[80%]">
+                            <span class="text-[9px] font-black uppercase text-fest-purple mb-1 ml-2">Moderador_Vibra</span>
+                            <p class="bg-fest-purple text-white p-4 rounded-2xl rounded-tl-none text-sm font-medium shadow-sm italic">¡No olvidéis recargar vuestra pulsera desde el perfil!</p>
+                        </div>
+                    </div>
+                    <div class="p-6 bg-white border-t border-gray-100 flex gap-4">
+                        <input type="text" id="chat-input" placeholder="Escribe algo emocionante..." class="flex-1 bg-gray-50 px-6 py-4 rounded-full outline-none text-sm focus:ring-2 ring-fest-purple/20 transition">
+                        <button onclick="postMessage()" class="btn-vibe text-white px-8 py-4 rounded-full font-black text-xs uppercase tracking-widest">Enviar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PLAYLIST SPOTIFY -->
+        <section id="playlist" class="py-20 px-6 bg-black text-white scroll-mt-24">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl font-black uppercase mb-12 italic text-green-400">PLAYLIST <span class="text-white">OFICIAL</span></h2>
+                <div class="rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-green-400/20">
+                   <iframe style="border-radius:12px" 
+src="https://open.spotify.com/embed/playlist/3Psi94xSYMYSr11f6d9jNn?utm_source=generator&theme=0" 
+width="100%" 
+height="352" 
+frameBorder="0" 
+allowfullscreen="" 
+allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+loading="lazy">
+</iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- PATROCINADORES -->
+        <section class="py-16 px-6 bg-white overflow-hidden">
+            <div class="max-w-7xl mx-auto flex flex-wrap justify-center items-center gap-12 md:gap-24 grayscale opacity-40 hover:grayscale-0 transition-all duration-700">
+                <span class="text-2xl font-black italic uppercase tracking-tighter">Red Bull</span>
+                <span class="text-2xl font-black italic uppercase tracking-tighter text-red-600">Telepizza</span>
+                <span class="text-2xl font-black italic uppercase tracking-tighter text-green-600">Spotify</span>
+                <span class="text-2xl font-black italic uppercase tracking-tighter">Mahou</span>
+            </div>
+        </section>
+
+        <!-- MERCHANDISING -->
+        <section id="merchandising" class="py-20 px-6 scroll-mt-24">
+            <div class="max-w-7xl mx-auto text-center">
+                <h2 class="text-4xl font-black uppercase mb-16 italic tracking-tighter">OFFICIAL <span class="text-fest-purple">MERCH</span></h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Producto -->
+                    <div class="card-shadow p-6 group cursor-pointer">
+                        <div class="h-80 bg-gray-100 rounded-2xl overflow-hidden mb-6">
+                           <img src="camiseta.png" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="Camiseta">
+                        </div>
+                        <h4 class="font-black uppercase text-sm mb-2 italic">Camiseta Burgos Vibra 26</h4>
+                        <p class="text-fest-purple font-black italic">25€</p>
+                    </div>
+                    <div class="card-shadow p-6 group cursor-pointer">
+                        <div class="h-80 bg-gray-100 rounded-2xl overflow-hidden mb-6">
+                            <img src="sudadera.png" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="sudadera">
+                        </div>
+                        <h4 class="font-black uppercase text-sm mb-2 italic">Sudadera Festival Crew</h4>
+                        <p class="text-fest-purple font-black italic">45€</p>
+                    </div>
+                    <div class="card-shadow p-6 group cursor-pointer">
+                        <div class="h-80 bg-gray-100 rounded-2xl overflow-hidden mb-6">
+                        <img src="gorra.png" class="w-full h-full object-cover group-hover:scale-110 transition duration-700" alt="gorra">
+                        </div>
+                        <h4 class="font-black uppercase text-sm mb-2 italic">Gorra Snapback</h4>
+                        <p class="text-fest-purple font-black italic">18€</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq" class="py-24 px-6 bg-fest-dark text-white scroll-mt-24">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-4xl font-black uppercase mb-16 italic text-center text-fest-pink tracking-tighter">PREGUNTAS <span class="text-white">FRECUENTES</span></h2>
+                <div class="space-y-4">
+                    <details class="group bg-white/5 p-6 rounded-[2rem] cursor-pointer">
+                        <summary class="font-black uppercase flex justify-between items-center italic text-sm">¿Cómo llego al festival? <span class="text-fest-pink group-open:rotate-45 transition">+</span></summary>
+                        <p class="pt-6 opacity-50 text-xs font-medium leading-relaxed">Habrá autobuses lanzadera gratuitos desde la Plaza de España cada 15 minutos durante los dos días del festival.</p>
+                    </details>
+                    <details class="group bg-white/5 p-6 rounded-[2rem] cursor-pointer">
+                        <summary class="font-black uppercase flex justify-between items-center italic text-sm">¿Hay zona de acampada? <span class="text-fest-pink group-open:rotate-45 transition">+</span></summary>
+                        <p class="pt-6 opacity-50 text-xs font-medium leading-relaxed">No disponemos de acampada propia, pero colaboramos con el Camping de Burgos con descuentos para asistentes.</p>
+                    </details>
+                    <details class="group bg-white/5 p-6 rounded-[2rem] cursor-pointer">
+                        <summary class="font-black uppercase flex justify-between items-center italic text-sm">¿Se permite el acceso a menores? <span class="text-fest-pink group-open:rotate-45 transition">+</span></summary>
+                        <p class="pt-6 opacity-50 text-xs font-medium leading-relaxed">Sí, menores de 16 deben ir acompañados de tutor legal. De 16 a 18 solo necesitan autorización firmada.</p>
+                    </details>
+                    <details class="group bg-white/5 p-6 rounded-[2rem] cursor-pointer">
+                        <summary class="font-black uppercase flex justify-between items-center italic text-sm">¿Puedo entrar comida o bebida? <span class="text-fest-pink group-open:rotate-45 transition">+</span></summary>
+                        <p class="pt-6 opacity-50 text-xs font-medium leading-relaxed">No está permitido, excepto agua en botella de plástico pequeña sin tapón y comida para necesidades médicas justificadas.</p>
+                    </details>
+                    <details class="group bg-white/5 p-6 rounded-[2rem] cursor-pointer">
+                        <summary class="font-black uppercase flex justify-between items-center italic text-sm">¿Dónde recojo mi pulsera? <span class="text-fest-pink group-open:rotate-45 transition">+</span></summary>
+                        <p class="pt-6 opacity-50 text-xs font-medium leading-relaxed">En los puntos de validación a la entrada del recinto presentando tu entrada digital o impresa.</p>
+                    </details>
+                    <details class="group bg-white/5 p-6 rounded-[2rem] cursor-pointer">
+                        <summary class="font-black uppercase flex justify-between items-center italic text-sm">¿Hay opciones sin gluten? <span class="text-fest-pink group-open:rotate-45 transition">+</span></summary>
+                        <p class="pt-6 opacity-50 text-xs font-medium leading-relaxed">Sí, varios de nuestros Food Trucks disponen de menús específicos para celíacos.</p>
+                    </details>
+                    <details class="group bg-white/5 p-6 rounded-[2rem] cursor-pointer">
+                        <summary class="font-black uppercase flex justify-between items-center italic text-sm">¿Qué pasa si pierdo mi pulsera? <span class="text-fest-pink group-open:rotate-45 transition">+</span></summary>
+                        <p class="pt-6 opacity-50 text-xs font-medium leading-relaxed">Acude al Punto de Info/Incidencias. Te daremos una nueva anulando la anterior si está vinculada a tu cuenta.</p>
+                    </details>
+                    <details class="group bg-white/5 p-6 rounded-[2rem] cursor-pointer">
+                        <summary class="font-black uppercase flex justify-between items-center italic text-sm">¿Habrá zona de parking? <span class="text-fest-pink group-open:rotate-45 transition">+</span></summary>
+                        <p class="pt-6 opacity-50 text-xs font-medium leading-relaxed">Sí, un parking vigilado pero limitado. Recomendamos encarecidamente el uso de transporte público.</p>
+                    </details>
+                    <details class="group bg-white/5 p-6 rounded-[2rem] cursor-pointer">
+                        <summary class="font-black uppercase flex justify-between items-center italic text-sm">¿Es un festival accesible? <span class="text-fest-pink group-open:rotate-45 transition">+</span></summary>
+                        <p class="pt-6 opacity-50 text-xs font-medium leading-relaxed">Absolutamente. Disponemos de plataformas elevadas en escenarios y baños adaptados.</p>
+                    </details>
+                    <details class="group bg-white/5 p-6 rounded-[2rem] cursor-pointer">
+                        <summary class="font-black uppercase flex justify-between items-center italic text-sm">¿Puedo salir y volver a entrar? <span class="text-fest-pink group-open:rotate-45 transition">+</span></summary>
+                        <p class="pt-6 opacity-50 text-xs font-medium leading-relaxed">Sí, las veces que quieras siempre que lleves tu pulsera correctamente puesta.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="py-20 bg-fest-dark text-center border-t border-white/5">
+        <div class="mb-10 font-black text-4xl text-white italic tracking-tighter uppercase">Burgos <span class="text-fest-pink">Vibra</span> 2026</div>
+        <div class="flex justify-center gap-8 mb-10">
+            <a href="#" class="text-white opacity-40 hover:opacity-100 transition">Instagram</a>
+            <a href="#" class="text-white opacity-40 hover:opacity-100 transition">Twitter</a>
+            <a href="#" class="text-white opacity-40 hover:opacity-100 transition">TikTok</a>
+        </div>
+        <p class="text-[10px] text-white/20 uppercase tracking-[0.5em] mb-4">Prensa | Contacto | Aviso Legal | Privacidad</p>
+        <p class="text-[10px] text-white/10 italic">© 2026 Burgos Vibra S.L. - Todos los derechos reservados</p>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Lógica del Menú Hamburguesa
+        function toggleMenu(show) {
+            const menu = document.getElementById('mobile-menu');
+            const overlay = document.getElementById('menu-overlay');
+            if(show) {
+                menu.classList.add('active');
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            } else {
+                menu.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Cambio de Días (Tabs)
+        const tabs = document.querySelectorAll('.tab-btn');
+        tabs.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active', 'bg-fest-purple', 'text-white'));
+                tabs.forEach(t => t.classList.add('border-gray-100', 'text-gray-400'));
+                btn.classList.add('active', 'bg-fest-purple', 'text-white');
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                document.getElementById(btn.dataset.day).classList.add('active');
+            });
+        });
+
+        // Tooltip del Mapa
+        function showTooltip(title, desc) {
+            const tt = document.getElementById('map-info');
+            document.getElementById('info-title').innerText = title;
+            document.getElementById('info-desc').innerText = desc;
+            tt.classList.add('scale-100');
+            tt.classList.remove('scale-0');
+        }
+
+        function hideTooltip() {
+            document.getElementById('map-info').classList.add('scale-0');
+            document.getElementById('map-info').classList.remove('scale-100');
+        }
+
+        // Cuenta Atrás
+        const festDate = new Date('July 10, 2026 20:00:00').getTime();
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const diff = festDate - now;
+            
+            if (diff > 0) {
+                document.getElementById('days').innerText = Math.floor(diff / (1000 * 60 * 60 * 24)).toString().padStart(2, '0');
+                document.getElementById('hours').innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, '0');
+                document.getElementById('minutes').innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+            }
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Chat Simulado
+        function postMessage() {
+            const input = document.getElementById('chat-input');
+            const box = document.getElementById('chat-box');
+            if(input.value.trim() !== ""){
+                const msg = document.createElement('div');
+                msg.className = "flex flex-col items-end max-w-[80%] ml-auto animate-pulse";
+                msg.innerHTML = `
+                    <span class="text-[9px] font-black uppercase text-fest-pink mb-1 mr-2">Tú</span>
+                    <p class="bg-fest-pink text-white p-4 rounded-2xl rounded-tr-none text-sm font-medium shadow-sm">${input.value}</p>
+                `;
+                box.appendChild(msg);
+                input.value = "";
+                box.scrollTop = box.scrollHeight;
+                setTimeout(() => msg.classList.remove('animate-pulse'), 1000);
+            }
+        }
+    </script>
+</body>
+</html>
